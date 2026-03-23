@@ -41,7 +41,6 @@ function HomePage() {
               <a href="#problem">The Problem</a>
               <a href="#solution">The Solution</a>
               <a href="#action">Take Action</a>
-              <Link to="/petition">Petition</Link>
             </div>
           </nav>
 

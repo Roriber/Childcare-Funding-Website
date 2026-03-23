@@ -31,17 +31,32 @@ a {
 
 .overlay {
   min-height: 100vh;
-  padding: 0 20px 40px;
+  padding: 110px 20px 40px;
 }
 
 .navbar {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 25px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
+  margin: 0;
+
+  padding: 18px 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 .logo {
@@ -59,6 +74,14 @@ a {
 .nav-links a {
   color: white;
   font-weight: bold;
+}
+
+.nav-links a:hover {
+  opacity: 0.8;
+}
+
+.navbar:hover {
+  background: rgba(15, 23, 42, 0.5);
 }
 
 .hero-content {
@@ -243,35 +266,7 @@ a {
   font-size: 16px;
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    justify-content: center;
-    gap: 16px;
-    text-align: center;
-  }
-
-  .hero-content {
-    margin-top: 50px;
-  }
-
-  .hero-content h1 {
-    font-size: 34px;
-  }
-
-  .hero-content p {
-    font-size: 17px;
-  }
-
-  .section h2 {
-    font-size: 30px;
-  }
-
-  .big-action {
-    font-size: 25px;
-  }
-}
-
-/* Separate Petition Page */
+/* Petition Page */
 .petition-page {
   min-height: 100vh;
   background-image:
@@ -310,6 +305,27 @@ a {
   margin-bottom: 18px;
 }
 
+.petition-count-box {
+  background-color: #eef4ff;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.petition-count-box h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #1e3a8a;
+}
+
+.petition-count-box p {
+  margin: 0;
+  font-size: 40px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
 .petition-form {
   display: flex;
   flex-direction: column;
@@ -321,37 +337,6 @@ a {
   width: 100%;
   padding: 13px;
   font-size: 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.petition-count-box {
-  background-color: #eef4ff;
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 18px;
-  text-align: center;
-}
-
-.petition-count-box p {
-  margin: 0;
-  font-size: 32px;
-  font-weight: bold;
-  color: #1f2937;
-}
-
-.petition-form {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.petition-form input,
-.petition-form textarea {
-  width: 100%;
-  padding: 15px;
-  font-size: 16px;
   border: 1px solid #cbd5e1;
   border-radius: 12px;
   font-family: Arial, Helvetica, sans-serif;
@@ -379,52 +364,10 @@ a {
   opacity: 0.9;
 }
 
-.back-home-btn {
-  display: inline-block;
-  margin-top: 20px;
-  color: #1e40af;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.petition-count-box {
-  background-color: #eef4ff;
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 25px;
-  text-align: center;
-}
-
-.petition-count-box h3 {
-  margin: 0 0 10px;
-  font-size: 20px;
-  color: #1e3a8a;
-}
-
-.petition-count-box p {
-  margin: 0;
-  font-size: 40px;
-  font-weight: bold;
-  color: #1f2937;
-}
-
 .success-message {
   color: #15803d;
   font-weight: bold;
   margin-bottom: 20px;
-}
-
-.admin-reset-btn {
-  display: block;
-  margin: 18px auto 12px;
-  background-color: #b91c1c;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 24px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
 }
 
 .admin-reset-btn {
@@ -451,4 +394,51 @@ a {
   color: #1e40af;
   font-weight: bold;
   text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 14px 18px;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    transform: none;
+    border-radius: 0;
+  }
+
+  .hero-content {
+    margin-top: 50px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-content p {
+    font-size: 17px;
+  }
+
+  .section h2 {
+    font-size: 30px;
+  }
+
+  .big-action {
+    font-size: 25px;
+  }
+
+  .petition-page-box {
+    padding: 22px;
+  }
+
+  .petition-page-box h1 {
+    font-size: 30px;
+  }
+
+  .petition-count-box p {
+    font-size: 32px;
+  }
 }
