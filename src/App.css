@@ -274,33 +274,71 @@ a {
 /* Separate Petition Page */
 .petition-page {
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(22, 33, 62, 0.55), rgba(22, 33, 62, 0.7)),
+    url('/public/infographic.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+  padding: 20px 16px;
 }
 
 .petition-page-box {
-  background-color: white;
+  background: rgba(255, 255, 255, 0.92);
   width: 100%;
-  max-width: 760px;
-  padding: 40px;
+  max-width: 700px;
+  padding: 28px;
   border-radius: 24px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   text-align: center;
+  backdrop-filter: blur(4px);
 }
 
 .petition-page-box h1 {
   margin-top: 0;
-  font-size: 44px;
+  margin-bottom: 16px;
+  font-size: 36px;
   color: #1e3a8a;
 }
 
 .petition-page-box p {
-  font-size: 18px;
-  line-height: 1.7;
-  margin-bottom: 25px;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.petition-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.petition-form input,
+.petition-form textarea {
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.petition-count-box {
+  background-color: #eef4ff;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.petition-count-box p {
+  margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  color: #1f2937;
 }
 
 .petition-form {
@@ -344,6 +382,72 @@ a {
 .back-home-btn {
   display: inline-block;
   margin-top: 20px;
+  color: #1e40af;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.petition-count-box {
+  background-color: #eef4ff;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.petition-count-box h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #1e3a8a;
+}
+
+.petition-count-box p {
+  margin: 0;
+  font-size: 40px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.success-message {
+  color: #15803d;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.admin-reset-btn {
+  display: block;
+  margin: 18px auto 12px;
+  background-color: #b91c1c;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-reset-btn {
+  display: block;
+  margin: 16px auto 10px;
+  background-color: #b91c1c;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-reset-btn:hover {
+  opacity: 0.9;
+}
+
+.back-home-btn {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
   color: #1e40af;
   font-weight: bold;
   text-decoration: none;

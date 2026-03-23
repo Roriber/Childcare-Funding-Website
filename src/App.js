@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import './App.css';
 import { Routes, Route, Link } from 'react-router';
 
@@ -180,6 +181,70 @@ function HomePage() {
 }
 
 function PetitionPage() {
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    message: '',
+  });
+
+  const [signatures, setSignatures] = useState([]);
+  const [submitted, setSubmitted] = useState(false);
+
+  const ADMIN_PASSWORD = 'ChildcareAdmin2026';
+
+  useEffect(() => {
+    const savedSignatures = localStorage.getItem('petitionSignatures');
+    if (savedSignatures) {
+      setSignatures(JSON.parse(savedSignatures));
+    }
+  }, []);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const newSignature = {
+      id: Date.now(),
+      fullName: formData.fullName,
+      email: formData.email,
+      message: formData.message,
+    };
+
+    const updatedSignatures = [...signatures, newSignature];
+    setSignatures(updatedSignatures);
+    localStorage.setItem('petitionSignatures', JSON.stringify(updatedSignatures));
+
+    setFormData({
+      fullName: '',
+      email: '',
+      message: '',
+    });
+
+    setSubmitted(true);
+  };
+
+  const handleResetCount = () => {
+    const enteredPassword = prompt('Enter admin password');
+
+    if (enteredPassword === ADMIN_PASSWORD) {
+      localStorage.setItem('petitionSignatures', JSON.stringify([]));
+      setSignatures([]);
+      setSubmitted(false);
+      alert('Signature count has been reset.');
+    } else if (enteredPassword !== null) {
+      alert('Incorrect password.');
+    }
+  };
+
+  const totalSignatures = signatures.length;
+
   return (
     <div className="petition-page">
       <div className="petition-page-box">
@@ -189,18 +254,57 @@ function PetitionPage() {
           $10-a-day childcare program.
         </p>
 
-        <form className="petition-form">
-          <input type="text" placeholder="Full Name" required />
-          <input type="email" placeholder="Email Address" required />
+        <div className="petition-count-box">
+          <h3>Total Signatures</h3>
+          <p>{totalSignatures}</p>
+        </div>
+
+        {submitted && (
+          <p className="success-message">
+            Thank you for supporting the petition.
+          </p>
+        )}
+
+        <form className="petition-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="fullName"
+            placeholder="Full Name"
+            value={formData.fullName}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
           <textarea
+            name="message"
             placeholder="Why do you support stable childcare funding?"
-            rows="6"
+            rows="4"
+            value={formData.message}
+            onChange={handleChange}
             required
           ></textarea>
+
           <button type="submit" className="submit-btn">
             Submit Petition
           </button>
         </form>
+
+        <button
+          type="button"
+          className="admin-reset-btn"
+          onClick={handleResetCount}
+        >
+          Reset Signature Count
+        </button>
 
         <Link to="/" className="back-home-btn">
           Back to Home
